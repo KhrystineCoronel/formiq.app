@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FORMIQ — Academic Assistant</title>
+<link rel="stylesheet" href="assets/style-1.css"><link rel="stylesheet" href="assets/style-2.css"><link rel="stylesheet" href="assets/style-3.css"></head>
+<body>
+<div class="login-screen" id="loginScreen"><div class="login-panel"><div class="logo">F</div><h1>Welcome to FORMIQ</h1><p class="sub">MSU at Naawan · Academic Assistant</p><form onsubmit="demoLogin(event)"><div class="field"><label for="loginEmail">Email</label><input type="email" id="loginEmail" required autocomplete="username" placeholder="faculty@formiq.demo"></div><div class="field"><label for="loginPassword">Password</label><input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Demo password"></div><div class="login-error" id="loginError" role="alert"></div><button class="btn" type="submit">Sign in</button></form><div class="login-demo"><b>Demo accounts</b><p>Faculty: <code>faculty@formiq.demo</code><br>Reviewer: <code>reviewer@formiq.demo</code><br>Administrator: <code>admin@formiq.demo</code><br>Faculty + Reviewer: <code>chair@formiq.demo</code></p><p>Password for all demo roles: <code>FORMIQDemo26</code></p></div><p class="hint">Frontend demonstration only. These credentials are public and do not protect real information.</p></div></div>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">F</div><div><b>FORMIQ</b><small>academic assistant</small></div></div>
+ <div class="navlabel">WORKSPACE</div><nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">⌂</span><span>Overview</span></button>
+  <button data-page="syllabus"><span class="ico">▤</span><span>Syllabus Studio</span></button>
+  <button data-page="tos"><span class="ico">▦</span><span>TOS Preparation</span></button>
+  <button data-page="alignment"><span class="ico">⇄</span><span>Alignment Checker</span></button>
+  <button data-page="mapping"><span class="ico">⌘</span><span>CLO–PO Mapping</span></button>
+  <div class="navlabel">KNOWLEDGE</div>
+  <button data-page="repository"><span class="ico">▣</span><span>Curriculum Repository</span></button>
+  <button data-page="documents"><span class="ico">▧</span><span>My Documents</span></button>
+   <button data-page="reviews" data-role="reviewer,admin"><span class="ico">✓</span><span>Document Reviews</span></button>
+  <div class="navlabel">MANAGE</div>
+   <button data-page="university"><span class="ico">◈</span><span>University Information</span></button>
+   <button data-page="accounts" data-role="admin"><span class="ico">♙</span><span>User Management</span></button>
+  <button data-page="monitor" data-role="admin"><span class="ico">▤</span><span>Document Monitoring</span></button>
+  <button data-page="audit" data-role="admin"><span class="ico">◷</span><span>Activity Logs</span></button>
+  <button data-page="kanban"><span class="ico">▥</span><span>Workflow Board</span></button>
+  <button data-page="settings"><span class="ico">⚙</span><span>Settings</span></button>
+ </nav>
+ <div class="sidebottom"><strong>MSU at Naawan</strong><span id="sidebarRole">Faculty workspace · Demo mode</span><button class="btn secondary" style="margin-top:9px;width:100%" onclick="logout()">Sign out</button></div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="crumb">Workspace&nbsp; / &nbsp;<b id="crumb">Overview</b></div><div class="topright"><button class="iconbtn" onclick="toast('You’re all caught up!')" title="Notifications">♧</button><div id="roleSwitcher" style="display:none;align-items:center;gap:7px"><label for="activeRoleSelect" style="font-size:12px">Current role</label><select id="activeRoleSelect" onchange="switchRole(this.value)" style="max-width:135px;padding:7px;border:1px solid #cbd7e2;border-radius:6px"></select></div><div class="profile"><div class="avatar">FA</div><div><b id="userName">Faculty Admin</b><small id="userRole">Faculty Member</small></div></div><button class="quick-logout" onclick="logout()" title="Log out of demo">Log out</button></div></header>
+
+<section class="page active" id="dashboard">
+ <h1>Good day, Faculty! <span style="color:#2388e8">✦</span></h1><p class="sub">Your academic workspace, thoughtfully organized.</p>
+ <div class="callout row"><div><b>Welcome to FORMIQ</b><div class="tiny">Your co-pilot for MSUN syllabus preparation, curriculum alignment, and TOS development.</div></div><span class="tag">DEMO WORKSPACE</span></div>
+ <div class="grid stats">
+  <div class="card stat"><div><div class="label">Active syllabi</div><div class="num" id="statSyllabi">3</div><div class="tiny muted">In your workspace</div></div><div class="staticon">▤</div></div>
+  <div class="card stat"><div><div class="label">TOS blueprints</div><div class="num" id="statTos">2</div><div class="tiny muted">Across exam periods</div></div><div class="staticon">▦</div></div>
+  <div class="card stat"><div><div class="label">Alignment checks</div><div class="num" id="statChecks">8</div><div class="tiny muted">Completed this term</div></div><div class="staticon">⇄</div></div>
+  <div class="card stat"><div><div class="label">Repository sources</div><div class="num" id="statDocs">12</div><div class="tiny muted">Institutional references</div></div><div class="staticon">▣</div></div>
+ </div>
+ <div class="grid split">
+  <div class="card"><div class="row"><h2>Recent syllabi</h2><button class="btn ghost" onclick="go('syllabus')">View all →</button></div><div class="list" id="recentSyllabi"></div></div>
+  <div class="card"><div class="row"><h2>Quick actions</h2><span class="tag">GET STARTED</span></div><div class="list">
+   <div class="listitem"><div><b>✦ Draft a syllabus</b><div class="tiny muted">Start from the MSUN template</div></div><button class="btn secondary" onclick="openSyllabus()">Create</button></div>
+   <div class="listitem"><div><b>▦ Build a TOS</b><div class="tiny muted">Create an exam blueprint</div></div><button class="btn secondary" onclick="openTos()">Build</button></div>
+   <div class="listitem"><div><b>⇄ Check alignment</b><div class="tiny muted">Review learning-outcome links</div></div><button class="btn secondary" onclick="go('alignment')">Check</button></div>
+  </div></div>
+ </div>
+ <div class="card" style="margin-top:17px"><div class="row"><div><h2>Preparation workflow</h2><div class="tiny muted">A suggested sequence for your academic documents</div></div><span class="tag green">KANBAN-INSPIRED</span></div><div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:18px">
+  <div><div class="staticon">1</div><b>Curriculum references</b><div class="tiny muted">Find institutional standards</div></div><div><div class="staticon">2</div><b>Syllabus drafting</b><div class="tiny muted">Build and revise content</div></div><div><div class="staticon">3</div><b>Alignment review</b><div class="tiny muted">Check outcomes and activities</div></div><div><div class="staticon">4</div><b>TOS preparation</b><div class="tiny muted">Create assessment blueprint</div></div>
+ </div></div>
+</section>
+
+<section class="page" id="reviewerDashboard">
+<h1>Reviewer Overview</h1><p class="sub">Manage syllabus submissions awaiting your decision.</p>
+<div class="grid stats" id="reviewerStatCards"></div>
+<div class="grid split" style="margin-top:17px"><div class="card"><div class="row"><h2>Documents Awaiting Review</h2><button class="btn ghost" onclick="go('reviews')">View all →</button></div><div class="list" id="reviewerPendingList"></div></div><div class="card"><h2>Quick Actions</h2><div class="list"><div class="listitem"><div><b>Document Reviews</b><div class="tiny muted">Inspect and decide on submissions</div></div><button class="btn secondary" onclick="go('reviews')">Open</button></div><div class="listitem"><div><b>Review History</b><div class="tiny muted">Previously reviewed submissions</div></div><button class="btn secondary" onclick="go('reviews');document.getElementById('reviewHistoryList')?.scrollIntoView({behavior:'smooth'})">View</button></div></div></div></div>
+<div class="card" style="margin-top:17px"><h2>Recent Review Activity</h2><div id="reviewerRecentActivity" class="list"></div></div>
+<p class="notice">Counts reflect saved records in this browser. Reviewers cannot approve their own submissions.</p>
+</section>
+<section class="page" id="syllabus">
+ <h1>Syllabus Studio</h1><p class="sub">Draft, revise, and manage course syllabi using the institutional structure.</p>
+ <div class="toolbar"><input class="search" id="syllabusSearch" placeholder="Search course or title…" oninput="renderSyllabi()"><button class="btn" onclick="openSyllabus()">＋ New syllabus</button></div>
+ <div class="card tablewrap"><table class="table"><thead><tr><th>Course</th><th>Document title</th><th>Last updated</th><th>Status</th><th>Actions</th></tr></thead><tbody id="syllabusRows"></tbody></table></div>
+ <p class="notice">FORMIQ supports faculty drafting and revision. It does not automatically approve or finalize institutional documents.</p>
+</section>
+
+<section class="page" id="tos">
+ <h1>TOS Preparation</h1><p class="sub">Create an examination blueprint from selected syllabus competencies.</p>
+ <div class="grid split"><div class="card"><div class="row"><h2>Blueprint workspace</h2><span class="tag">ITEM DISTRIBUTION</span></div>
+  <div class="formgrid"><div class="field"><label>Course</label><select id="tosCourse"><option>ISY 108 — Requirements Engineering</option><option>ITE 191 — Capstone Project 1</option><option>ITE 201 — Database Management</option></select></div><div class="field"><label>Examination period</label><select id="examPeriod"><option>Prelim</option><option>Midterm</option><option>Final</option></select></div><div class="field"><label>Total test items</label><input id="totalItems" type="number" min="1" value="50"></div><div class="field"><label>Passing scale</label><select><option>60% Passing Scale</option><option>50% Passing Scale</option><option>75% Passing Scale</option></select></div></div>
+  <div class="field"><label>Competencies / topics (one per line)</label><textarea id="tosTopics">Requirements elicitation\nRequirements analysis\nRequirements specification\nRequirements validation</textarea></div><button class="btn" onclick="generateTos()">Generate distribution</button> <button class="btn secondary" onclick="saveTos()">Save blueprint</button>
+ </div><div class="card"><h2>Blueprint summary</h2><div id="tosSummary" class="empty">Generate a distribution to preview your TOS.</div></div></div>
+ <div class="card" style="margin-top:17px"><div class="row"><h2>Saved TOS blueprints</h2><span class="tag">MY DOCUMENTS</span></div><div id="tosSaved" class="list"></div></div>
+ <p class="notice">Suggested distribution is a starting point. Faculty must review item weights, selected SILOs, and cognitive levels before use.</p>
+</section>
+
+<section class="page" id="alignment">
+ <h1>Alignment Checker</h1><p class="sub">Review consistency across weekly topics, SILOs, TLAs, assessments, and TOS objectives.</p>
+ <div class="grid split"><div class="card"><h2>Alignment review</h2><div class="field"><label>Course / syllabus</label><select id="alignCourse"><option>ISY 108 — Requirements Engineering</option><option>ITE 191 — Capstone Project 1</option><option>ITE 201 — Database Management</option></select></div>
+ <div class="field"><label>Weekly topic</label><input id="alignTopic" value="Requirements elicitation techniques"></div><div class="field"><label>Specific Intended Learning Outcome (SILO)</label><textarea id="alignSilo">Analyze stakeholder needs and identify appropriate elicitation techniques.</textarea></div><div class="field"><label>Teaching-Learning Activity (TLA)</label><textarea id="alignTla">Stakeholder interview simulation and guided case analysis.</textarea></div><div class="field"><label>Assessment method</label><textarea id="alignAssess">Elicitation plan and interview analysis rubric.</textarea></div><button class="btn" onclick="runAlignment()">✦ Evaluate alignment</button></div>
+ <div class="card"><h2>Review results</h2><div id="alignResult" class="empty">Your alignment report will appear here after evaluation.</div></div></div>
+ <div class="callout" style="margin-top:17px"><b>Human-in-the-loop review</b><div class="tiny">FORMIQ flags possible gaps and offers suggestions. Faculty retain full control to edit, accept, or reject recommendations.</div></div>
+</section>
+
+<section class="page" id="mapping">
+ <h1>CLO–PO Mapping</h1><p class="sub">Map course learning outcomes to program outcomes and educational objectives.</p>
+ <div class="card"><div class="row"><div><h2>Outcome mapping matrix</h2><div class="tiny muted">Illustrative mapping for demonstration</div></div><button class="btn" onclick="saveMapping()">Save mapping</button></div>
+ <div class="field" style="max-width:300px"><label>Course</label><select><option>ISY 108 — Requirements Engineering</option><option>ITE 191 — Capstone Project 1</option></select></div>
+ <div class="tablewrap"><table class="table" id="mappingTable"><thead><tr><th>Course Learning Outcome</th><th>PO1</th><th>PO2</th><th>PO3</th><th>PO4</th></tr></thead><tbody>
+ <tr><td><b>CLO 1</b><br><span class="muted">Explain foundational concepts</span></td><td><input type="checkbox" checked></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+ <tr><td><b>CLO 2</b><br><span class="muted">Analyze stakeholder requirements</span></td><td><input type="checkbox"></td><td><input type="checkbox" checked></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+ <tr><td><b>CLO 3</b><br><span class="muted">Develop a requirements specification</span></td><td><input type="checkbox"></td><td><input type="checkbox" checked></td><td><input type="checkbox" checked></td><td><input type="checkbox"></td></tr>
+ <tr><td><b>CLO 4</b><br><span class="muted">Present and validate a solution</span></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox" checked></td></tr>
+ </tbody></table></div><div class="notice">PO labels are illustrative in this prototype. Configure the approved program outcomes from the institutional curriculum before actual use.</div></div>
+ <div class="card" style="margin-top:17px"><h2>Outcome hierarchy</h2><div class="mapping"><div class="mapbox"><label>Institutional level</label>VMGO & Core Values</div><div class="mapbox"><label>Program level</label>PEOs → POs</div><div class="mapbox"><label>Course level</label>Course Learning Outcomes (CLOs)</div><div class="mapbox"><label>Weekly level</label>Specific Intended Learning Outcomes (SILOs)</div></div></div>
+</section>
+
+<section class="page" id="repository">
+ <h1>Curriculum Repository</h1><p class="sub">A centralized reference space for institutional standards and prior course materials.</p>
+ <div class="toolbar"><input class="search" id="repoSearch" placeholder="Search repository…" oninput="renderRepo()"><button class="btn" onclick="openRepo()">＋ Add reference</button></div>
+ <div class="grid stats"><div class="card stat"><div><div class="label">Institutional standards</div><div class="num">4</div></div><div class="staticon">◇</div></div><div class="card stat"><div><div class="label">Curriculum outcomes</div><div class="num">4</div></div><div class="staticon">⌘</div></div><div class="card stat"><div><div class="label">Guidelines</div><div class="num">2</div></div><div class="staticon">▤</div></div><div class="card stat"><div><div class="label">Prior syllabi</div><div class="num" id="priorCount">2</div></div><div class="staticon">▣</div></div></div>
+ <div class="card tablewrap"><table class="table"><thead><tr><th>Reference</th><th>Category</th><th>Description</th><th>Source</th><th>Action</th></tr></thead><tbody id="repoRows"></tbody></table></div>
+ <p class="notice">Semantic retrieval and external document indexing are represented by a local demo search. No AI API or live repository is connected.</p>
+</section>
+
+<section class="page" id="documents">
+ <h1>My Documents</h1><p class="sub">Manage your generated syllabi and examination blueprints.</p>
+ <div class="toolbar"><input class="search" id="docSearch" placeholder="Search documents…" oninput="renderDocs()"><button class="btn secondary" onclick="exportData()">⇩ Export demo data</button></div>
+ <div class="card tablewrap"><table class="table"><thead><tr><th>Document</th><th>Type</th><th>Course</th><th>Modified</th><th>Actions</th></tr></thead><tbody id="docRows"></tbody></table></div>
+</section>
+
+<section class="page" id="kanban">
+ <h1>Workflow Board</h1><p class="sub">Visualize document preparation work using a simple Kanban workflow.</p>
+ <div class="row" style="margin:15px 0"><span class="tag">TO DO → IN PROGRESS → DONE</span><button class="btn" onclick="openTask()">＋ Add task</button></div>
+ <div class="grid kanban"><div class="kancol"><div class="row"><b>To do</b><span class="tag">TO DO</span></div><div id="todo"></div></div><div class="kancol"><div class="row"><b>In progress</b><span class="tag orange">ACTIVE</span></div><div id="progress"></div></div><div class="kancol"><div class="row"><b>Done</b><span class="tag green">DONE</span></div><div id="done"></div></div></div>
+</section>
+
+<section class="page" id="university"><h1>University Information</h1><p class="sub">Institutional statements provided in the MSUN syllabus reference.</p><div class="card"><h2>Vision, Mission, Goals & Core Values</h2><div id="universityVMContent" class="vm-grid"></div><p class="notice">Content transcribed from the provided EDU 202 syllabus. Verify the latest approved wording before institutional deployment.</p></div></section>
+<section class="page" id="reviews"><h1>Document Reviews</h1><p class="sub">Review and comment on submitted syllabi. Signatures are optional for saving or export.</p><div class="card"><h2>Submitted syllabi</h2><div id="reviewRows" class="list"></div></div><div class="card" id="reviewHistoryList" style="margin-top:18px"><h2>Review History</h2><div class="list" id="reviewHistoryRows"></div></div></section>
+<section class="page" id="adminDashboard"><h1>Administrator Overview</h1><p class="sub">Manage accounts and monitor document activity across FORMIQ.</p>
+ <div class="grid stats" id="adminStatCards"></div>
+ <div class="grid split" style="margin-top:18px"><div class="card"><div class="row"><h2>Recent System Activity</h2><button class="btn ghost" onclick="go('audit')">View all →</button></div><div class="list" id="adminRecentActivity"></div></div>
+ <div class="card"><h2>Quick Actions</h2><div class="list"><div class="listitem"><div><b>Manage Users</b><div class="tiny muted">Add users and assign roles</div></div><button class="btn secondary" onclick="go('accounts')">Open</button></div><div class="listitem"><div><b>Monitor Documents</b><div class="tiny muted">Track submission and review statuses</div></div><button class="btn secondary" onclick="go('monitor')">Open</button></div><div class="listitem"><div><b>Activity Logs</b><div class="tiny muted">See demo account and review events</div></div><button class="btn secondary" onclick="go('audit')">Open</button></div></div></div></div>
+ <p class="notice">Administrative access does not grant document approval rights. Review and approval require an assigned Reviewer role.</p></section>
+<section class="page" id="accounts"><div class="row"><div><h1>User Management</h1><p class="sub">Create demo accounts, edit details, assign roles, and activate or deactivate access.</p></div><button class="btn" onclick="openAdminUser()">＋ Add User</button></div>
+ <div class="card"><div class="toolbar"><input class="search" id="adminUserSearch" placeholder="Search name or email…" oninput="renderAdminUsers()"></div><div class="tablewrap"><table class="table"><thead><tr><th>User</th><th>Assigned roles</th><th>Status</th><th>Actions</th></tr></thead><tbody id="adminUserRows"></tbody></table></div></div><p class="notice">Demo accounts and role changes are saved only in this browser. All demo accounts use the same public demo password.</p></section>
+<section class="page" id="monitor"><h1>Document Monitoring</h1><p class="sub">See submission and review progress. Administrators cannot approve or edit faculty documents here.</p><div class="card"><div class="toolbar"><input class="search" id="adminDocSearch" placeholder="Search course or document…" oninput="renderAdminMonitor()"><select id="adminDocStatus" onchange="renderAdminMonitor()" style="max-width:190px"><option value="">All statuses</option><option>For review</option><option>Approved</option><option>Changes requested</option><option>Draft</option><option>In progress</option></select></div><div class="tablewrap"><table class="table"><thead><tr><th>Course / Document</th><th>Submitted by</th><th>Status</th><th>Reviewed by</th><th>Action</th></tr></thead><tbody id="adminMonitorRows"></tbody></table></div></div></section>
+<section class="page" id="audit"><h1>Activity Logs</h1><p class="sub">Important account and document actions recorded by this frontend demo.</p><div class="card"><div class="row"><h2>Recent Events</h2><span class="tag">LOCAL DEMO</span></div><div class="list" id="adminAuditRows"></div></div><p class="notice">This is not a tamper-proof audit trail. A real deployment would need server-side logging and access controls.</p></section>
+<section class="page" id="settings">
+ <h1>Settings</h1><p class="sub">Manage your local demo profile and workspace preferences.</p>
+ <div class="grid split"><div class="card"><h2>Faculty profile</h2><div class="field"><label>Display name</label><input id="settingName" value="Faculty Admin"></div><div class="field"><label>Institution</label><input value="Mindanao State University at Naawan" disabled></div><div class="field"><label>College</label><input value="College of Business and Information Technology" disabled></div><button class="btn" onclick="saveSettings()">Save profile</button></div>
+ <div class="card"><h2>Prototype information</h2><div class="list"><div class="listitem"><span>Application</span><b>FORMIQ</b></div><div class="listitem"><span>Environment</span><span class="tag orange">Front-end demo</span></div><div class="listitem"><span>Data storage</span><b>Browser localStorage</b></div><div class="listitem"><span>AI / RAG connection</span><span class="tag red">Not connected</span></div></div><button class="btn danger" onclick="resetDemo()">Reset demo data</button></div></div>
+</section>
+</main></div>
+
+<div class="modalback" id="modalback"><div class="modal"><div class="modalhead"><h2 id="modalTitle">Create</h2><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div><div class="toast" id="toast"></div>
+
+<script src="assets/app.js"></script></body></html>

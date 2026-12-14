@@ -13,7 +13,7 @@ Members:
 
 Institution: Mindanao State University at Naawan
 
-Course: Bachelor of Science in Information Technology | Year 3
+Course: Bachelor of Science in Information Technology | IT3-B
 
 Academic Year: 2026–2027
 

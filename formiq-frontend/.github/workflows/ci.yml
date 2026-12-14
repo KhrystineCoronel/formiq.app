@@ -1,0 +1,34 @@
+
+name: FORMIQ CI
+
+on:
+  push:
+    branches:
+      - main
+      - "feat/**"
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    name: Validate FORMIQ Frontend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check required frontend files
+        run: |
+          test -f formiq-frontend/public/index.html
+          test -d formiq-frontend/public/assets
+          test -f formiq-frontend/Dockerfile
+          test -f formiq-frontend/docker-compose.yml
+
+      - name: Check HTML file is not empty
+        run: |
+          test -s formiq-frontend/public/index.html
+
+      - name: Validate Docker Compose configuration
+        run: docker compose -f formiq-frontend/docker-compose.yml config

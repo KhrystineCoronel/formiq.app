@@ -2,6 +2,21 @@
 
 FORMIQ is an academic assistant web application designed to help faculty members of Mindanao State University at Naawan (MSU Naawan) prepare syllabi and Tables of Specifications (TOS) through organized document creation, curriculum alignment, and checking features.
 
+Development Team
+
+Project: FORMIQ – Academic Assistant
+
+Members:
+- Zynth Ace Catipay [Project Manager]
+- Khrystine D. Coronel [System Analyst]
+- Mark Rainier D. Lumahang [Developer]
+
+Institution: Mindanao State University at Naawan
+
+Course: Bachelor of Science in Information Technology | Year 3
+
+Academic Year: 2026–2027
+
 ## Project Overview
 
 FORMIQ aims to simplify academic document preparation by providing an organized and accessible platform for faculty members.
